@@ -11,7 +11,7 @@ const runFile = promisify(execFile);
 
 const PREFIXES = ['.', '!', '#'];
 const STICKER_PACK_NAME = 'ngapain deck?';
-const STICKER_PACK_PUBLISHER = 'Simple Wabot';
+const STICKER_PACK_PUBLISHER = 'https://github.com/apap09/simple-wabot';
 const mediaCache = new Map();
 const MAX_MEDIA_BYTES = 15 * 1024 * 1024;
 
