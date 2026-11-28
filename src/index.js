@@ -1,6 +1,5 @@
 const { default: makeWASocket, useMultiFileAuthState, DisconnectReason, downloadMediaMessage } = require('@whiskeysockets/baileys');
 const pino = require('pino');
-const sharp = require('sharp');
 const { Image: WebPImage } = require('node-webpmux');
 const fs = require('fs');
 const path = require('path');
@@ -87,10 +86,32 @@ async function toSticker(buffer, isVideo = false) {
       webp = fs.readFileSync(output);
     } finally { fs.rmSync(tmp, { recursive: true, force: true }); }
   } else {
-    webp = await sharp(buffer, { limitInputPixels: 30_000_000 })
-      .resize(512,512,{fit:'contain',background:{r:0,g:0,b:0,alpha:0}})
-      .webp({quality:78,effort:4}).toBuffer();
+  const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'simple-wabot-'));
+  const input = path.join(tmp, 'input.img');
+  const output = path.join(tmp, 'sticker.webp');
+
+  try {
+    fs.writeFileSync(input, buffer);
+
+    await runFile('ffmpeg', [
+      '-y',
+      '-i', input,
+      '-frames:v', '1',
+      '-vf',
+      'scale=512:512:force_original_aspect_ratio=decrease:flags=lanczos,pad=512:512:(ow-iw)/2:(oh-ih)/2:color=0x00000000,format=yuva420p',
+      '-an',
+      '-vcodec', 'libwebp',
+      '-lossless', '0',
+      '-q:v', '78',
+      '-preset', 'picture',
+      output
+    ], { timeout: 60000 });
+
+    webp = fs.readFileSync(output);
+  } finally {
+    fs.rmSync(tmp, { recursive: true, force: true });
   }
+}
   return addStickerMetadata(webp);
 }
 async function start() {
