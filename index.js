@@ -241,16 +241,19 @@ function enqueue(fn) {
 /* ============================== FITUR: MENU ============================== */
 
 const TEKS_MENU =
-  `🤖 *MENU BOT*\n` +
+  `*simple aj dec*\n` +
   `Prefix: *.*  *!*  *#*\n\n` +
-  `*1. Stiker*  →  s / sticker / stiker\n` +
+  `*1. Stiker*\n` +
+  `→  s / sticker / stiker\n` +
   `Balas foto/video/GIF dengan perintahnya, atau kirim foto/video dengan caption perintahnya.\n\n` +
-  `*2. Stiker Suara*  →  ss / stikersuara / stickersuara\n` +
+  `*2. Stiker Suara*\n` +
+  `→  ss / stikersuara / stickersuara\n` +
   `a) Kirim stikernya dulu\n` +
   `b) Balas stikernya dengan audio (mp3 / VN)\n` +
   `c) Balas audionya dengan *.ss*\n` +
   `_Suara maksimal ${CONFIG.detikSuaraMaks} detik._\n\n` +
-  `*3. Menu*  →  menu`;
+  `*3. Menu*\n` +
+  `→  menu`;
 
 /* ============================== FITUR: STIKER (s) ============================== */
 
