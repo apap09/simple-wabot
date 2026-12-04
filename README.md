@@ -10,6 +10,8 @@ pkg install -y nodejs-lts git ffmpeg python make clang pkg-config
 
 git clone https://github.com/apap09/simple-wabot 
 
+cd simple-wabot
+
 npm install
 
 node index.js
