@@ -17,7 +17,7 @@ node index.js
 
 ## error?
 - `ffmpeg tidak ditemukan` → `pkg install ffmpeg`
-- error sqlite → `pkg upgrade nodejs` (butuh Node >= 22.13), atau
+- error sqlite → `pkg upgrade nodejs` (kudu Node >= 22.13), atau
   `pkg install python make clang binutils && npm i better-sqlite3`
 
 adaptasi RESBOT MD 5.5.0 (Autoresbot, open source - jangan diperjualbelikan).
