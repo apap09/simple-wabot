@@ -5,9 +5,13 @@ Fitur: `menu`, `s/sticker/stiker`, `ss/stikersuara/stickersuara` — prefix `.` 
 ## Install (Termux)
 ```
 pkg update && pkg upgrade -y
-pkg install nodejs ffmpeg -y
-cd bot-stiker-termux
+
+pkg install -y nodejs-lts git ffmpeg python make clang pkg-config
+
+git clone https://github.com/apap09/simple-wabot 
+
 npm install
+
 node index.js
 # lalu ketik nomor bot (pakai kode negara, mis. 6281234567890, tanpa 0/+)
 ```
