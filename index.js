@@ -433,7 +433,7 @@ function ambilNomor() {
     let n = (process.env.NOMOR || process.argv[2] || '').replace(/\D/g, '');
     if (!n) {
       const rl = readline.createInterface({ input: process.stdin, output: process.stdout });
-      n = (await rl.question('Masukkan nomor WA bot (contoh 6281234567890): ')).replace(/\D/g, '');
+      n = (await rl.question('Masukkan nomor WA bot (format: 6281234567890): ')).replace(/\D/g, '');
       rl.close();
     }
     if (n.startsWith('0')) throw new Error('Nomor harus diawali kode negara, mis. 62812..., bukan 0812...');
