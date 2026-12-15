@@ -1,0 +1,5 @@
+node_modules/
+tmp/
+# Data login WhatsApp: JANGAN pernah di-commit
+session/*
+!session/.gitkeep
