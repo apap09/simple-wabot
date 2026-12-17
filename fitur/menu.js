@@ -17,7 +17,7 @@ function susunMenu(fitur) {
       if (f.menu.petunjuk) baris.push(f.menu.petunjuk);
       return baris.join('\n');
     });
-  return `*simple aj dec*\nPrefix: *.*  *!*  *#*\n\n${bagian.join('\n\n')}`;
+  return `*simple aj dec*\n\n${bagian.join('\n\n')}`;
 }
 
 async function jalankan({ client, ev, fitur }) {
