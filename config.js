@@ -6,7 +6,7 @@ export const CONFIG = {
   prefix: /^([.!#])\s*([^\s]+)(?:\s+([\s\S]*))?$/,
   // Nama paket stiker (yang muncul di dekat tombol favorit). Setelah nama diisi
   // enter sebanyak `jumlahEnter` supaya tombol favorit turun keluar layar.
-  namaPaket: 'ngapain deck? \nBot: +62 882-7120-8984',
+  namaPaket: 'ngapain deck? \n © ᴀʀᴇᴋʀᴀᴊᴀꜱᴀ',
   jumlahEnter: 80, // naikkan kalau tombol favorit masih kelihatan
   author: '',
   detikSuaraMaks: 8, // batas durasi suara stiker (detik), fitur stikersuara
